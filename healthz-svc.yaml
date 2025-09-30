@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: healthz-service
+  namespace: global-gw-cert-manager
+spec:
+  selector:
+    app: healthz
+  ports:
+  - port: 80
+    targetPort: 8080
