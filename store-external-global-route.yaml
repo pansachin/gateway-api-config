@@ -1,0 +1,25 @@
+apiVersion: gateway.networking.k8s.io/v1beta1
+kind: HTTPRoute
+metadata:
+  name: foo
+spec:
+  parentRefs:
+    - name: external-http-cert-manager
+  hostnames:
+    - store.example.com
+  rules:
+    - matches:
+        - path:
+            value: /
+      backendRefs:
+        - name: store-v1
+          port: 8080
+    - matches:
+        - path:
+            value: /
+          headers:
+            - name: "X-Service"
+              value: nginx
+      backendRefs:
+        - name: nginx-service
+          port: 80

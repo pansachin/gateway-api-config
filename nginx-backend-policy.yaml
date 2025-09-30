@@ -1,0 +1,18 @@
+apiVersion: networking.gke.io/v1
+kind: GCPBackendPolicy
+metadata:
+  name: nginx-backend-policy
+spec:
+  default:
+    # IAP OAuth2 settings. For more information about these fields,
+    # see https://cloud.google.com/iap/docs/reference/rest/v1/IapSettings#oauth2.
+    iap:
+      enabled: true
+      oauth2ClientSecret:
+        name: nginx-iap-secret
+      clientID: 714735764175-4pft40shespc4f6rt6ma3pbrmk1dlif0.apps.googleusercontent.com
+  # Attach to a Service in the cluster.
+  targetRef:
+    group: ""
+    kind: Service
+    name: nginx-service

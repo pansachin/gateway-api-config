@@ -1,0 +1,14 @@
+apiVersion: networking.gke.io/v1
+kind: GCPBackendPolicy
+metadata:
+  name: store
+spec:
+  default:
+    maxRatePerEndpoint: 10
+    sessionAffinity:
+      type: GENERATED_COOKIE
+      cookieTtlSec: 5000 # The cookie expires in 50 seconds.
+  targetRef:
+    group: ""
+    kind: Service
+    name: store-v1
