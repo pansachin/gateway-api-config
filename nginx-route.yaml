@@ -6,14 +6,14 @@ spec:
   parentRefs:
     - name: external-http-cert-manager
   hostnames:
-    - store.example.com
+    - sachin-gateway-api-testing.svc.pantheon.io
   rules:
     - matches:
         - path:
             value: /
-          headers:
-            - name: "X-Service"
-              value: "nginx"
+          # headers:
+          #   - name: "X-Service"
+          #     value: "nginx"
       backendRefs:
         - name: nginx-service
           port: 80
