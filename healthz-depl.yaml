@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: healthz-depl
+  namespace: global-gw-cert-manager
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: healthz
+  template:
+    metadata:
+      labels:
+        app: healthz
+    spec:
+      containers:
+      - name: healthz-app
+        image: gcr.io/google-samples/hello-app:1.0
+        ports:
+        - containerPort: 8080
+        readinessProbe:       # k8s probe for Pod readiness
+          httpGet:
+            path: /healthz
+            port: 8080
+          initialDelaySeconds: 2
+          periodSeconds: 5
